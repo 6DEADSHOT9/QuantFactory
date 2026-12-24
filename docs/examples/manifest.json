@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "repo_id": "example-org/small-decoder",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "build_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "target": {
+    "id": "local-q4",
+    "component": "model",
+    "runtime": "llama.cpp",
+    "format": "gguf",
+    "precision": "Q4_K_M",
+    "profile": "balanced"
+  },
+  "validation_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "files": [
+    {
+      "path": "model-Q4_K_M.gguf",
+      "bytes": 4096,
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1100,
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "job_id": "llm-demo-01",
+  "source": {
+    "repo_id": "example-org/small-decoder",
+    "revision": "main"
+  },
+  "targets": [
+    {
+      "id": "local-q4",
+      "component": "model",
+      "runtime": "llama.cpp",
+      "format": "gguf",
+      "precision": "Q4_K_M",
+      "profile": "balanced"
+    }
+  ],
+  "validation": "standard",
+  "publication": {
+    "requested": true,
+    "visibility": "public"
+  }
+}

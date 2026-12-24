@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuantFactory result v1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "maxLength": 64
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "repo_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*$",
+          "maxLength": 192
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$",
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "repo_id",
+        "commit"
+      ]
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "paused",
+        "blocked",
+        "failed",
+        "mixed"
+      ]
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+            "maxLength": 64
+          },
+          "state": {
+            "enum": [
+              "paused",
+              "blocked",
+              "failed",
+              "packaged",
+              "staged",
+              "verified",
+              "published"
+            ]
+          },
+          "build_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "maxLength": 128
+          },
+          "validation": {
+            "enum": [
+              "pending",
+              "passed",
+              "failed",
+              "blocked"
+            ]
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "maxLength": 128
+          },
+          "remote": {
+            "type": "object",
+            "properties": {
+              "repo_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*$",
+                "maxLength": 192
+              },
+              "commit": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$",
+                "maxLength": 128
+              },
+              "visibility": {
+                "enum": [
+                  "public",
+                  "private"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://huggingface\\.co/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "repo_id",
+              "commit",
+              "visibility",
+              "url"
+            ]
+          },
+          "error_code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+            "maxLength": 64
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "state",
+          "validation"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "verified",
+                    "published",
+                    "packaged",
+                    "staged"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "build_id",
+                "manifest_sha256"
+              ],
+              "properties": {
+                "validation": {
+                  "const": "passed"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "verified",
+                    "published"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "remote"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "blocked",
+                    "failed"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "error_code"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "published"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "remote": {
+                  "properties": {
+                    "visibility": {
+                      "const": "public"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "job_id",
+    "status",
+    "variants"
+  ]
+}
