@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "job_id": "llm-demo-01",
+  "source": {
+    "repo_id": "example-org/small-decoder",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "status": "completed",
+  "variants": [
+    {
+      "id": "local-q4",
+      "state": "published",
+      "build_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "validation": "passed",
+      "manifest_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "remote": {
+        "repo_id": "example-owner/small-decoder-GGUF",
+        "commit": "1111111111111111111111111111111111111111",
+        "visibility": "public",
+        "url": "https://huggingface.co/example-owner/small-decoder-GGUF"
+      }
+    }
+  ]
+}
